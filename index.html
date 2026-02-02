@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Lens | Institutional-Grade Crypto Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0a0a0f;
+            --card-bg: #13141d;
+            --surface: #1a1b26;
+            --border: #2a2b3a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --text-tertiary: #7a7ab8;
+            --accent-purple: #9d50ff;
+            --accent-cyan: #22d3ee;
+            --accent-emerald: #34d399;
+            --accent-amber: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --container-padding: 2rem;
+            --section-padding: 5rem 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 80, 255, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.05) 0%, transparent 35%);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--accent-purple);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.25rem;
+            margin-top: 2rem;
+            color: var(--text-tertiary);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem var(--container-padding);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            padding: 1rem var(--container-padding);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.6; transform: scale(0.9); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, var(--accent-purple), #7e3af2);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 25px rgba(157, 80, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.7s;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(157, 80, 255, 0.6);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            margin-left: 15px;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(34, 211, 238, 0.1);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(157, 80, 255, 0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            margin-top: 4rem;
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55%;
+            max-width: 900px;
+            height: 85vh;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .platform-mockup {
+            width: 95%;
+            height: 90%;
+            background: var(--surface);
+            border-radius: var(--border-radius-sm);
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+        }
+
+        .mockup-header {
+            height: 40px;
+            background: rgba(30, 30, 45, 0.8);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        .mockup-content {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            height: calc(100% - 40px);
+        }
+
+        .mockup-card {
+            background: rgba(26, 27, 38, 0.7);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mockup-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-purple);
+        }
+
+        .mockup-card:nth-child(2)::before { background: var(--accent-cyan); }
+        .mockup-card:nth-child(3)::before { background: var(--accent-emerald); }
+        .mockup-card:nth-child(4)::before { background: var(--accent-amber); }
+        .mockup-card:nth-child(5)::before { background: var(--success); }
+        .mockup-card:nth-child(6)::before { background: var(--warning); }
+
+        .mockup-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .mockup-title::after {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            margin-left: 8px;
+        }
+
+        .mockup-data {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .mockup-subdata {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        .mockup-chart {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            height: 40px;
+            background: 
+                linear-gradient(90deg, transparent 50%, rgba(34, 211, 238, 0.1) 50%),
+                linear-gradient(0deg, var(--accent-cyan) 2px, transparent 2px),
+                linear-gradient(90deg, var(--accent-cyan) 1px, transparent 1px);
+            background-size: 20px 40px, 100% 100%, 10px 40px;
+            border-radius: 4px;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: rgba(16, 16, 25, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how-it-works::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 30%, rgba(52, 211, 153, 0.07) 0%, transparent 30%),
+                radial-gradient(circle at 85% 70%, rgba(157, 80, 255, 0.07) 0%, transparent 30%);
+            z-index: -1;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .step-card:hover::before {
+            opacity: 1;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0 auto 25px auto;
+            border: 2px solid var(--accent-cyan);
+            position: relative;
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            opacity: 0.15;
+            z-index: -1;
+            animation: pulse 3s infinite;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .step-card p {
+            color: var(--text-tertiary);
+            margin-bottom: 0;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            border-color: rgba(157, 80, 255, 0.4);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(34, 211, 238, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+        }
+
+        .feature-card:nth-child(2) .feature-icon { background: rgba(157, 80, 255, 0.15); color: var(--accent-purple); }
+        .feature-card:nth-child(3) .feature-icon { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); }
+        .feature-card:nth-child(4) .feature-icon { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+        .feature-card:nth-child(5) .feature-icon { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .feature-card:nth-child(6) .feature-icon { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+
+        .feature-title {
+            font-size: 1.75rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-tertiary);
+            margin-bottom: 0;
+        }
+
+        /* Audience Section */
+        .audience-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 3rem;
+        }
+
+        .audience-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px 35px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audience-card.for-you {
+            border-top: 4px solid var(--success);
+        }
+
+        .audience-card.not-for-you {
+            border-top: 4px solid var(--danger);
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, transparent 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .audience-card.not-for-you::before {
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, transparent 100%);
+        }
+
+        .audience-card:hover::before {
+            opacity: 1;
+        }
+
+        .audience-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+        }
+
+        .audience-card.for-you .audience-icon {
+            color: var(--success);
+        }
+
+        .audience-card.not-for-you .audience-icon {
+            color: var(--danger);
+        }
+
+        .audience-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .audience-card.for-you .audience-title {
+            color: var(--success);
+        }
+
+        .audience-card.not-for-you .audience-title {
+            color: var(--danger);
+        }
+
+        .audience-list {
+            text-align: left;
+            margin-top: 25px;
+            padding-left: 20px;
+        }
+
+        .audience-list li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .audience-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .audience-card.not-for-you .audience-list li::before {
+            content: '✗';
+            color: var(--danger);
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .pricing-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(157, 80, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-cyan));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 0 15px rgba(157, 80, 255, 0.5);
+        }
+
+        .price {
+            font-family: 'Space Mono', monospace;
+            font-size: 5rem;
+            font-weight: 700;
+            margin: 25px 0;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .price::after {
+            content: '/month';
+            font-size: 1.5rem;
+            position: absolute;
+            bottom: 10px;
+            right: -110px;
+            color: var(--text-tertiary);
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin: 35px 0;
+            padding-left: 20px;
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .pricing-features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+        }
+
+        .pricing-note {
+            background: rgba(34, 211, 238, 0.1);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: var(--text-tertiary);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 22px 25px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(30, 30, 45, 0.7);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 25px 25px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            margin-bottom: 0;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(16, 16, 25, 0.9) 0%, rgba(26, 27, 38, 0.95) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a0f"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%231a1b26" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: cover;
+            position: relative;
+            text-align: center;
+            padding: 7rem 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(157, 80, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.1) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .cta-title {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cta-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .telegram-integration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 35px;
+            background: rgba(30, 30, 45, 0.7);
+            border-radius: 50px;
+            padding: 12px 30px;
+            display: inline-flex;
+            border: 1px solid var(--border);
+            margin-top: 25px;
+        }
+
+        .telegram-icon {
+            font-size: 2.2rem;
+            color: #2ca7e0;
+            margin-right: 15px;
+        }
+
+        .telegram-text {
+            font-weight: 500;
+            font-size: 1.15rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(6, 6, 10, 0.95);
+            padding: 4rem var(--container-padding) 2.5rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-about p {
+            color: var(--text-tertiary);
+            margin-bottom: 25px;
+            max-width: 350px;
+        }
+
+        .footer-links h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-purple);
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 4px 0;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent-cyan);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 35px;
+            margin-top: 35px;
+            border-top: 1px solid var(--border);
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .disclaimer {
+            background: rgba(30, 30, 45, 0.7);
+            border-left: 3px solid var(--accent-amber);
+            padding: 15px 25px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-visual {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            :root {
+                --container-padding: 1.5rem;
+            }
+            
+            .hero-visual {
+                width: 50%;
+                height: 75vh;
+            }
+            
+            .hero h1 {
+                font-size: 4.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 8rem;
+                min-height: auto;
+                padding-bottom: 5rem;
+            }
+            
+            .hero-content {
+                margin-bottom: 5rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-visual {
+                position: relative;
+                top: auto;
+                transform: none;
+                width: 90%;
+                height: 60vh;
+                margin: 0 auto;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+            
+            .price::after {
+                display: block;
+                position: relative;
+                right: auto;
+                bottom: auto;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 4rem 0;
+                --container-padding: 1.25rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--text-primary);
+                font-size: 1.8rem;
+                cursor: pointer;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .step-card, .feature-card, .audience-card {
+                padding: 25px 20px;
+            }
+            
+            .pricing-container {
+                padding: 35px 25px;
+            }
+            
+            .price {
+                font-size: 4rem;
+            }
+            
+            .cta-title {
+                font-size: 3rem;
+            }
+            
+            .cta-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .cta-button.secondary {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+            
+            .stat-label {
+                font-size: 0.85rem;
+            }
+            
+            .price {
+                font-size: 3.5rem;
+            }
+            
+            .mockup-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-links ul {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Market<span>Lens</span></a>
+        <ul class="nav-links">
+            <li><a href="#how-it-works" class="active">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#audience">Audience</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <button class="cta-button">Start 7-Day Trial</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>See the Market Through the Lens of Smart Money</h1>
+                <p>Market Lens is a private analytics system that cuts through the noise. We combine precise mathematics, Smart Money concepts, and AI interpretation to reveal market maker activity, liquidity zones, and manipulations.</p>
+                <div class="hero-buttons">
+                    <button class="cta-button">Start 7-Day Trial</button>
+                    <button class="cta-button secondary">View Features</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">98.7%</div>
+                        <div class="stat-label">Data Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">47ms</div>
+                        <div class="stat-label">Avg. Update Time</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">14+</div>
+                        <div class="stat-label">Analytics Modules</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="platform-mockup">
+                    <div class="mockup-header">marketlens.io/dashboard</div>
+                    <div class="mockup-content">
+                        <div class="mockup-card">
+                            <div class="mockup-title">Market Structure</div>
+                            <div class="mockup-data">Bullish (4H)</div>
+                            <div class="mockup-subdata">Confirmed on Daily TF</div>
+                            <div class="mockup-chart"></div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-title">Liquidity Map</div>
+                            <div class="mockup-data">$61,240</div>
+                            <div class="mockup-subdata">High Liquidity Zone</div>
+                            <div class="mockup-chart"></div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-title">Smart Money Flow</div>
+                            <div class="mockup-data">+28.4%</div>
+                            <div class="mockup-subdata">Institutional Buying</div>
+                            <div class="mockup-chart"></div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-title">P-Score</div>
+                            <div class="mockup-data">87%</div>
+                            <div class="mockup-subdata">Long Scenario Probability</div>
+                            <div class="mockup-chart"></div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-title">Sector Rotation</div>
+                            <div class="mockup-data">DePIN</div>
+                            <div class="mockup-subdata">Leading Sector +14.2%</div>
+                            <div class="mockup-chart"></div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-title">Market Sentiment</div>
+                            <div class="mockup-data">72% Long</div>
+                            <div class="mockup-subdata">Extreme Greed Zone</div>
+                            <div class="mockup-chart"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How Market Lens Works</h2>
+                <p>Our system processes billions of data points across multiple timeframes and exchanges to deliver institutional-grade analytics directly to your workflow.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Data Aggregation</h3>
+                    <p>We collect and normalize order book data, futures metrics, on-chain flows, and market microstructure signals from 15+ major exchanges.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">AI Interpretation</h3>
+                    <p>Proprietary algorithms identify patterns in market maker behavior, liquidity voids, and institutional order flow that precede major moves.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Scenario Analysis</h3>
+                    <p>Our system generates probabilistic trading scenarios with P-Scores (probability scores) instead of simplistic buy/sell signals.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Telegram Integration</h3>
+                    <p>Receive concise, actionable analytics directly in Telegram with customizable alerts for your preferred assets and timeframes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features" style="background: rgba(10, 10, 15, 0.8);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Analytical Modules</h2>
+                <p>Market Lens provides a comprehensive suite of institutional-grade analytics tools designed for serious crypto traders.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Market Structure Analysis</h3>
+                    <p>Identify institutional order blocks, breaker blocks, and change of character across 1H, 4H, and Daily timeframes with precision.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3 class="feature-title">Liquidity Map</h3>
+                    <p>Visualize liquidity pools and voids above and below price to anticipate stop hunts and market maker manipulations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">Smart Money Tracking</h3>
+                    <p>Follow the footprints of market makers and institutions through order flow analysis and volume profile interpretation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">Sector Rotation</h3>
+                    <p>Track capital flows across sectors (AI, RWA, DePIN, L2, etc.) to position yourself ahead of major market rotations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">P-Score System</h3>
+                    <p>Every scenario includes a probability score (P-Score) based on confluence of multiple analytical models and historical accuracy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Intraday Scenarios</h3>
+                    <p>Receive time-sensitive intraday setups with clear invalidation levels and target zones for precise trade execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section -->
+    <section class="section" id="audience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Professional Analytics for Serious Traders</h2>
+                <p>Market Lens is engineered for experienced market participants who understand price action and risk management.</p>
+            </div>
+            <div class="audience-container">
+                <div class="audience-card for-you">
+                    <div class="audience-icon">✓</div>
+                    <h3 class="audience-title">For You If</h3>
+                    <p>You're an experienced trader who understands market structure and wants an edge in identifying institutional activity.</p>
+                    <ul class="audience-list">
+                        <li>You trade with a defined strategy and risk management</li>
+                        <li>You understand concepts like liquidity, order blocks, and market structure</li>
+                        <li>You want data-driven insights, not gambling signals</li>
+                        <li>You trade futures or spot with significant capital</li>
+                        <li>You value analytical depth over simplistic alerts</li>
+                    </ul>
+                </div>
+                <div class="audience-card not-for-you">
+                    <div class="audience-icon">✗</div>
+                    <h3 class="audience-title">Not For You If</h3>
+                    <p>You're looking for a "get rich quick" solution or don't understand basic trading concepts.</p>
+                    <ul class="audience-list">
+                        <li>You expect guaranteed profits or "100x signals"</li>
+                        <li>You're new to trading and don't understand risk</li>
+                        <li>You want someone else to manage your money</li>
+                        <li>You believe in magic indicators that "never lose"</li>
+                        <li>You're not willing to spend time learning the platform</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Professional Tier Access</h2>
+                <p>One powerful plan with full access to all analytical modules and Telegram integration.</p>
+            </div>
+            <div class="pricing-container">
+                <div class="pricing-badge">Most Popular</div>
+                <div class="price">$50</div>
+                <h3 class="audience-title" style="margin-bottom: 10px; font-size: 2rem;">PRO Analytics</h3>
+                <p style="color: var(--text-tertiary); max-width: 600px; margin: 0 auto 25px;">Full access to all Market Lens analytical modules and Telegram bot integration</p>
+                <ul class="pricing-features">
+                    <li>Daily market briefings with institutional insights</li>
+                    <li>Real-time liquidity maps and market structure analysis</li>
+                    <li>Smart Money tracking across 50+ major assets</li>
+                    <li>AI-powered sector rotation alerts</li>
+                    <li>Scenario-based setups with P-Score probability ratings</li>
+                    <li>Unlimited use of all analytical tools</li>
+                    <li>Priority Telegram support</li>
+                </ul>
+                <div class="pricing-note">
+                    <strong>Note:</strong> This is a professional analytical tool, not a signal service. Success requires trading experience and proper risk management.
+                </div>
+                <button class="cta-button" style="margin-top: 30px; padding: 16px 45px; font-size: 1.2rem;">Subscribe for $50/month</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq" style="background: rgba(16, 16, 25, 0.7);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about Market Lens analytics platform and subscription.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item active">
+                    <div class="faq-question">How is Market Lens different from signal groups?</div>
+                    <div class="faq-answer">
+                        <p>Market Lens doesn't provide trading signals or financial advice. We deliver institutional-grade analytics that reveal market structure, liquidity zones, and Smart Money activity. You make your own trading decisions based on professional-grade data and analysis.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do you guarantee profits?</div>
+                    <div class="faq-answer">
+                        <p>Absolutely not. Trading involves significant risk of loss. Market Lens is an analytical tool that provides insights into market structure and institutional activity. Your trading results depend on your experience, strategy, risk management, and market conditions. We explicitly state that past performance is not indicative of future results.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How does the Telegram bot work?</div>
+                    <div class="faq-answer">
+                        <p>After subscribing, you'll receive a unique link to connect our Telegram bot. The bot delivers daily market briefings, alerts when key liquidity zones are approached, and on-demand analytics for specific assets. You can customize which alerts you receive and how frequently.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is there a free trial?</div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer a 7-day trial for $5 (refundable if you cancel before the trial ends). This ensures our platform is used by serious traders only, while giving you full access to evaluate all features. After the trial, your subscription renews at $50/month.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What markets and assets do you cover?</div>
+                    <div class="faq-answer">
+                        <p>Market Lens covers major cryptocurrencies including Bitcoin, Ethereum, and 50+ altcoins across top exchanges (Binance, Bybit, OKX, etc.). We focus on assets with sufficient liquidity for institutional analysis. Our sector rotation module tracks thematic sectors like AI, RWA, DePIN, L2s, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Gain Institutional Market Insight</h2>
+                <p class="cta-subtitle">Join professional traders who use Market Lens to see through market noise and make data-driven decisions.</p>
+                <button class="cta-button" style="padding: 18px 55px; font-size: 1.3rem;">Start 7-Day Trial for $5</button>
+                <div class="telegram-integration">
+                    <div class="telegram-icon">✈️</div>
+                    <div class="telegram-text">Seamless Telegram Bot Integration Included</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">Market<span>Lens</span></a>
+                    <p>Institutional-grade crypto analytics platform that reveals market structure, liquidity zones, and Smart Money activity through advanced mathematics and AI interpretation.</p>
+                    <div class="disclaimer">
+                        <strong>Disclaimer:</strong> Market Lens provides analytical tools and data, not financial advice. Trading involves substantial risk of loss. You alone assume full responsibility for your trading decisions.
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Platform</h3>
+                    <ul>
+                        <li><a href="#features">Analytics Modules</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Access</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Risk Disclosure</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Market Lens Analytics. All rights reserved. Market Lens is a registered trademark. This is not financial advice. Trading involves significant risk of loss.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // CTA button scroll effect
+        const ctaButtons = document.querySelectorAll('.cta-button');
+        ctaButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: document.querySelector('#pricing').offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
